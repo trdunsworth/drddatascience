@@ -9,8 +9,93 @@
 <link>https://drddatascience.com/blog.html</link>
 <atom:link href="https://drddatascience.com/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Public Safety Data Science by Dr. Tony Dunsworth</description>
-<generator>quarto-1.9.38</generator>
-<lastBuildDate>Wed, 06 May 2026 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Thu, 26 Nov 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Development of a Synthetic Enhanced Decision Engineering System</title>
+  <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
+  <link>https://drddatascience.com/posts/Synthetic_Engineering/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="developing-a-synthetically-enhanced-decision-engineering-system" class="level1">
+<h1>Developing a Synthetically Enhanced Decision Engineering System</h1>
+<section id="the-starting-point" class="level2">
+<h2 class="anchored" data-anchor-id="the-starting-point">The Starting Point</h2>
+<p>I started a while back with the development of <a href="https://github.com/trdunsworth/SynthCCD">SynthCCD</a>, the <a href="https://drddatascience.com/posts/SynthCCD/">announcement post</a> gives the reasons behind creating it. I wanted to be able to use synthetic data for my presentations. As I continued to develop the software, I started finding other uses for the program. I’ve added a generator in this that enables me to generate phone volume data. I built that so I could create call handling data that I could use in volume forecasting and staffing model development.</p>
+<p>When I started building the first datasets, I focused on data that looked like what I would find in a CAD system. I had two options at the outset. The first was <a href="https://mostly.ai">Mostly AI</a>. The challenge with that was two-fold. The first challenge was learning to use the platform. They were very helpful with that when I reached out to them, so I recommend them to people that want something quick. I also love their documentation. However, for what I needed, I had to ‘seed’ data to train the generator. On the surface, that is not a problem. I can sanitize the data to ensure that I do not expose any sensitive data. I’ve been doing that for years anyway. The data that was returned didn’t feel realistic. As I have developed SynthCCD, I’ve understood that was a deficiency on the part of the person describing the data to their generators. <em>Yup you guessed it….. ME!</em></p>
+<p>The second approach was using the <a href="https://github.com/joke2k/faker">faker</a> library in Python. This was good for names of calltakers and dispatchers, in fact I still use it for those, but it was challenging for two separate features. The first is the elapsed time between events. It can generate random numbers, but there is no distribution or pattern. I switched to <a href="https://numpy.org/doc/stable/reference/random/generator.html">NumPy random generators</a> and those have worked well for me once I learned how to identify the distributions found in the real world, and isolate the parameters that give me the right data shape. When I first did this, I ended up with normal distributions everywhere emulating data where the normal distribution doesn’t exist. <em>Again, operator error</em>!</p>
+<p>The other challenge was addresses. You can use <code>fake.address()</code> to generate a fake address, then I would take the address components apart, but there were a few challenges. The first is that the address included the city, state, and postal code, but the state and the postal code didn’t add up. Imagine getting an address in Virginia with a postal code like <strong>81303</strong>. I could create a list of addresses, but I had to truncate the addresses, using <code>fake.unique.street_address()</code> to get only parts of the address and then cast them into the same geographic area, or just leave out a city, state, and postal code entirely. That was the 2nd iteration of the generator. My concern with this generator was the realism factor. With a small number of addresses in a list, there is a danger of oversaturation. Granted, in a synthetic dataset that may not be an issue, but I wanted to have as much “realism” as I could generate.</p>
+<p>In the next iteration, I found the <a href="https://dev.overpass-api.de/overpass-doc/en/preface/preface.html">Overpass API</a> from <a href="https://www.openstreetmap.org">Opem Street Map</a> and worked out how to leverage it. Now, I can insert a real city, county, etc. and I can get real addresses for the jurisdiction. This allows me to increase the realism available in the exported data set. The only concern that I have with this is that I may create mismatches and other jurisdictional issues. For example, if the generator gives me an address of 39780 W. 347th St., Osawatomie KS. 66064, for a data set from the town of Osawatomie, KS, then I have a jurisdictional issue. While the mailing address is listed as Osawatomie, the address is not within the city limits of the city. So, the police department for the town would not respond to a call at that location. Instead, that address would be served by the Miami County, KS Sheriff’s Office. Likewise, if I create a data set for Coffeyville, KS and I get a row for a Commercial Burglary at 1406 Velma Dr., I have an issue with a mismatch between the address and the problem nature. In that case, the address is a residence and more than likely will not have any commercial enterprise operating out of it. For the reader’s benefit, I know both of these addresses personally. While this is a good starting point and unless someone knows the boundaries of the jurisdiction well, they wouldn’t know the details. I suppose that I could stop here.</p>
+<p>Most recently, I’ve added the cross street, ensured that the latitude and longitude are in place, and a flag to indicate whether or not an address was validated prior to the call moving from call handling to incident handling and dispatch. I have also added a slight time penalty for calls at addresses that were not validated. That should reflect the time taken to try and validate the address, confirm that the address override is really the address for response, and trying to find the address during the response. I still want to verify that my hunches hold up to scrutiny.</p>
+<p>However, at the same time, I recently tried to create a smaller data set that I could add to my Obsidian vault so I could use them as basis for creating notes that will allow me to create a reporting engine in the future. I was unable to create it because I couldn’t access the API. So, I had a thought. Could I create a synthetic town or city where I could ensure that addresses, problem types, and all jurisdictions will match up properly? After a little bit of research, I figured out that I could use a similar structure, with different libraries, and create a synthetic population center to use for synthetic data generation.</p>
+<p>As an additional benefit, I realized that I could use this to create a dataset that conforms to the published NENA standards. Since the datasets that I generate are meant for research and reporting in public safety, adherence to NENA GIS standards makes perfect sense. This will, after I write the software, allow me to have a proper standards compliant jurisdiction for the dataset. After I started sketching out the details, I realized that I also need to create file that allow for persistence and expansion of the dataset.</p>
+<p>My original intent was to create one town that I could use for my own work. After I started looking at libraries and standards, I realized that I could make this into something that I could develop into a larger project. That project would be to create synthetic generators to emulate as many parts of a centre as possible. I think that I can do this for different parts of the process and then create experimental modules that facilitate research into centres while reducing data exposure. Reducing exposure while increasing utility enhances security and data management policiies, while allowing work ot continue. Additionally, synthetic data can be used to check real data, just as real data can be used to check that synthetic data is accurate. When the two are in alignment, then blended data comprised of real and synthetic data can be used to fill in gaps, enhance options, and allow research to move forward.</p>
+<p>Ultimately, I want to keep research and development moving forward, but I also want to protect the privacy and security attached to real data from centres. I think that I can keep doing this and that SynthGIS is the next piece of that puzzle.</p>
+
+
+</section>
+</section>
+
+ ]]></description>
+  <category>Synthetic Data</category>
+  <category>9-1-1 centres</category>
+  <category>projects</category>
+  <category>python</category>
+  <guid>https://drddatascience.com/posts/Synthetic_Engineering/</guid>
+  <pubDate>Thu, 26 Nov 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>First Project List</title>
+  <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
+  <link>https://drddatascience.com/posts/SynthCCD/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>I’ve been silent lately because my wife and I have been busy launching our new LLC, <a href="https://dunsworth-mann.com">Dunsworth, Mann, &amp; Associates, LLC</a>. Part of that process, aside from an interminable amount of paperwork, is to start putting together projects and products that we can offer to clients. The first of these is something that I’ve been working on for a while now, and that is a synthetic data generator for 9-1-1 call centers. The idea is to create a tool that can generate realistic, but entirely synthetic, data that can be used for training, testing, and research purposes without compromising the privacy of real individuals.</p>
+<p>The tool is named SynthCCD. While it is focused on the creation of synthetic data for the 9-1-1 industry, we also believe that it can be used in various other industries with some customization. My intention is to have a product that we can license to educators, companies in the 9-1-1 sector, analysts, and other consultants who would like to work on various projects of their own, but eihter do not want to use or cannot use data from a 9-1-1 centre. I will discuss the possible use cases as I discuss some of the design desicions. The link to the software’s page will be at the bottom of the post.</p>
+<p>Now, before many of my friends say anything, yes, I’m selling licenses to use the software. However, when you buy a license to use it, you will get the source code, so it’s open-sourced, but it won’t be freeware. Yes, I would like other people to contribute back improvements they may make to the code over time. However, the truth will still be this; I might request it, but I don’t know that I can enforce it.</p>
+</section>
+<section id="back-story" class="level2">
+<h2 class="anchored" data-anchor-id="back-story">Back Story</h2>
+<p>In 2024, I was preparing to give a presentation with a friend of mine at the 2024 <a href="https://nena.org">NENA</a> Annual Convention in Orlando, FL. Part of what I wanted to do with this was give a live coding demonstration to show, in real time, how a request from operations could be processed through analytics, and return a real business impact. Essentially, I wanted to show how data science was relevant to 9-1-1 centres around the country and emergency communication centres around the world. My concern was balancing showing that with exposing real data from a real centre. Thankfully, I work in a supportive centre and as long as I cleaned the data to ensure that no personal information was ever used, I was allowed to use my home centre’s data, this time.</p>
+<p>I knew that I couldn’t count on that in the future, so that started the germination of what is now becoming SynthCCD. At first, I only needed something that would emulate incident data that you could find generated from any Computer Assisted Dispatch (CAD) system. So I tried <a href="https://mostly.ai">Mostly AI</a> and the results weren’t bad except that I had to give them real data to get good results. They offered me time and processing power to build sets and see what I could do with their project. While the results weren’t bad, they weren’t what I was hoping for. So, I started thinking about how I could do it myself.</p>
+<p>I knew that I could leverage the <a href="https://faker.readthedocs.io/en/master/">faker</a> library to build something myself. The first iteration of this is on <a href="https://github.com/trdunsworth/synth911gen">GitHub</a>. It worked, but I found out that it had a few problems with it. When I had created a dataset for a presentation at the Virginia Conference on Innovation in Public Safety at Randolph-Macon University in Ashland in 2025 I found that all of the elapsed times between events were normally distributed, as were the volumes of events created per hour and per day. While the presentation went well, I was very frustrated that my data didn’t look and act real. That led me to both version 2 and 3 of this project. I found that I could work with <a href="https://numpy.org/">NumPy</a> and use different functions to create the proper distributions. The next challenge was identifying the right distributions with the right parameters. I worked with different AI-based coding assistants to help me identify the correct distribution with the right parameters. It’s a lot easier that way. Once I had those identified, I could build everything out. Yes, for those asking, I did use AI-assisted coding harnesses to speed up the dev work. That’s a decision that I don’t take lightly, but it has sped up my work considerably.</p>
+</section>
+<section id="version-3" class="level2">
+<h2 class="anchored" data-anchor-id="version-3">Version 3</h2>
+<p>So, with all that in the background, the idea was to take the pieces of the first two versions that I thought worked and start building. I started with a SQL query that I used in my day job. That allowed me to start identifying the fields that I wanted in the incidents data when it was created. After I added to the base schema, I started creating a new TODO list to add those elements into the system.</p>
+<p>The first thing that I worked on was getting the distributions even more accurately defined. The more that I worked on this, the more that I wanted to ensure that the output looked more and more like real data. I had even started finding more data from <a href="https:/data.gov">data.gov</a> to ensure that I had distributions of categorical data as correct as I could. That started making the output data feel a little better. However, the next challenge I found was that I had the right city name, but the addresses were all fake, literally, and it was a challenge to have a diverse enough address set to pass muster. So, I figured out how to leverage <a href="https://www.openstreetmap.org/">Open Street Map</a> to generate real addresses for real locations. The next step became more in the line of vanity than what I really needed. I tried to work out how to scale the number of events of generated weekly using the population. I also extended that to the volume of calls to a PSAP. Being honest, the latter was the reason I was working this out. I could make up numbers for Alexandria because I know that data back and front. However, if I move up and down in population, I am not so certain. After I had these down and I could prove the scale, I felt it was ready to write up and make public.</p>
+<section id="other-steps" class="level3">
+<h3 class="anchored" data-anchor-id="other-steps">Other steps</h3>
+<p>In the development process, I had to decide how the user is going to interact with the software. I had considered building a GUI, but in the end, I decided against it and only made command-line and TUI options. I asume that most users will likely interact with it for data at scale. I did set up that a user can write up a JSON, YAML, or TOML file with the parameters to be passed in the command line. All of the parameters can eqaully be defined in the TUI. I also updated the security so I can reduce the exposure as much as possible. I’ve also set up the program to output the data in CSVs, parquet files, pandas and polars data frames, and now output into various databases. I know that is a lot of input and output options, but it allows for different user groups to use this software as they need.</p>
+</section>
+</section>
+<section id="whats-coming-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-coming-next">What’s coming next?</h2>
+<p>I have a couple of different ideas for what comes next. The first thing I’m thinking of is the ability to create synthetic Emergency Incident Data Objects (EIDOs) to test connections, data transfers, and the ability to successfully process them. I’m also looking at building an AI agent companion to assist someone in creating everything and have that be the equivalent of a GUI. I think that these are good enhancements for the future.</p>
+</section>
+<section id="what-do-you-think" class="level2">
+<h2 class="anchored" data-anchor-id="what-do-you-think">What do you think?</h2>
+<p>So, as per the question starting this section, after you’ve looked at it and read the extensive documentaiton, what do you think I should be doing next with this as it grows?</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Synthetic Data</category>
+  <category>9-1-1 centres</category>
+  <category>projects</category>
+  <category>python</category>
+  <guid>https://drddatascience.com/posts/SynthCCD/</guid>
+  <pubDate>Mon, 17 Aug 2026 04:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Random Data Science Thoughts</title>
   <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
@@ -80,6 +165,26 @@
   <pubDate>Sun, 03 May 2026 04:00:00 GMT</pubDate>
 </item>
 <item>
+  <title>Introducing SynthCCD</title>
+  <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
+  <link>https://drddatascience.com/posts/SynthCCD/post.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+
+ ]]></description>
+  <category>data science</category>
+  <category>analyses</category>
+  <category>hosting</category>
+  <category>thoughts</category>
+  <guid>https://drddatascience.com/posts/SynthCCD/post.html</guid>
+  <pubDate>Fri, 13 Mar 2026 04:00:00 GMT</pubDate>
+</item>
+<item>
   <title>Update and Silence Explanation</title>
   <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
   <link>https://drddatascience.com/posts/20251226/</link>
@@ -119,7 +224,7 @@
 <section id="what-and-why" class="level2">
 <h2 class="anchored" data-anchor-id="what-and-why">What and Why?</h2>
 <p>During my dissertation, I had to use Python to work with some of the time series forecasting libraries that I wished to test and evaluate as low-code solutions.During the process, I worked a lot of with <a href="https://colab.google.com">Google Colab</a> and <a href="https://jupyter.org">Jupyter</a> to make sure that my research was reproducible for my committee. Afterwards, I stepped back out of that <em>sphere</em> and returned to Quarto and RStudio. and a focus on R.</p>
-<p>Now I’m working on a new project that’s going to need Quarto, but it really also needs Python for a few libraries that are going to be instrumental.</p>
+<p>Now I’m working on new projects that willß need Quarto, but it really also needs Python for a few libraries that are going to be instrumental.</p>
 
 
 </section>
@@ -2097,103 +2202,6 @@ font-style: inherit;"># saveWidget(cluster_map, "alexandria_calls_cluster_map.ht
   <category>updates</category>
   <guid>https://drddatascience.com/posts/20250406/</guid>
   <pubDate>Thu, 10 Apr 2025 04:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>Directions for Future Posts</title>
-  <dc:creator>Tony Dunsworth</dc:creator>
-  <link>https://drddatascience.com/posts/20250204/</link>
-  <description><![CDATA[ 
-
-
-
-
-<p>I’ve been considering the</p>
-
-
-
- ]]></description>
-  <category>thoughts</category>
-  <category>ideas</category>
-  <guid>https://drddatascience.com/posts/20250204/</guid>
-  <pubDate>Tue, 04 Feb 2025 05:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>So where does the data take me?</title>
-  <dc:creator>Tony Dunsworth</dc:creator>
-  <link>https://drddatascience.com/posts/20250128/</link>
-  <description><![CDATA[ 
-
-
-
-
-<section id="reflections-about-the-last-week" class="level1">
-<h1>Reflections about the last week</h1>
-<p>I just finished a week at <a href="https://nena.org">NENA’s</a> Standard and Best Practices. I had a wonderful time with my presentations on developing staffing models, data management, and using data better in call processing. I met a lot of new friends and I see a lot of opportunities ahead of me to make a real difference at the intersection of public safety and data science.</p>
-<section id="nenas-sbp" class="level2">
-<h2 class="anchored" data-anchor-id="nenas-sbp">NENA’s SBP</h2>
-<p>I participated in seven presentations. I will upload slide decks and notes later for people who are interested in learning what I was talking about in detail.</p>
-<section id="staffing" class="level3">
-<h3 class="anchored" data-anchor-id="staffing">Staffing</h3>
-<p>Three of these were in a block discussing the need for a new staffing model recommendation in 911 centres. Currently, NENA’s <a href="https://cdn.ymaws.com/www.nena.org/resource/resmgr/standards/NENA-REF-001-2003_PSAP_Staff.pdf">Staffing Recommendations</a> are over 21 years old and rely heavily on the <a href="https://myweb.ecu.edu/robbinst/PDFs/Erlang%20Compare%20Working%20paper.pdf">Erlang-C</a> model for staffing recommendations. There has been a tonne of work in queuing theory since the development of this formula. And, as referenced in the linked paper, there are legitimate questions about how appropriate the Erlang model family is for regular call centres, let alone 911 centres.</p>
-<p>One of the central problems is that Erlang-C models assume there is only one queue that delivers all of the customers to the servers. In most modern centres, there are at least 4 ingression points to the server set. We have dedicated 9-1-1 trunk lines, typically most primary PSAPs also answer some non-emergency lines, and most centres also take 9-1-1 SMS messages. Finally, all centres have to be able to receive and process TTD-TTY calls. Many larger centers may also process traffic cameras, <a href="https://www.apcointl.org/technology/interoperability/asap-to-psap/">ASAP2PSAP</a> generated alarm calls, or other monitoring services like <a href="https://www.soundthinking.com/">ShotSpotter</a>. Dispatchers also have radio traffic from the units that they monitor which require their attention. So, there are numerous queues to access the servers, the servers are all multi-skilled servers, and the different queues have different priorities for servers depending on skill sets and responsibilities. Each of these adds levels of complexity that could confound an Erlang-C model.</p>
-<p>There are several different methods that could come into play, including Markovian models, Game Theory, and Priority Queuing Models. Each of these can be explored and addressed.</p>
-<p>I remain convinced that we have enough brain power in NENA that our working group can tackle this issue and come up with a queuing model that will work for the industry.</p>
-</section>
-<section id="eido-and-ng9-1-1" class="level3">
-<h3 class="anchored" data-anchor-id="eido-and-ng9-1-1">EIDO and NG9-1-1</h3>
-<p>Two of the other presentations centered around the <a href="https://cdn.ymaws.com/www.nena.org/resource/resmgr/standards/NENA-STA-021.1b-2021_2024121.pdf">Emergency Incident Data Object</a>. This is how, we propose, to move information between different systems and entities in public safety. It’s in a <a href="https://www.json.org/json-en.html">JSON</a> object that leverages <a href="https://www.niem.gov/about-niem">NIEM</a> to define the objects passed between entities. My presentations dicussed the JSON object itself and the conveyance mechanisms by which the JSON objects are moved between entities.</p>
-<p>I believe in the use of the EIDO as we continue to roll out NG9-1-1 services across the country. We have done a lot of good work throughout the years to create something that can be useful in ensuring data gets to where it needs to go and can be processed efficiently.</p>
-</section>
-<section id="data-usage" class="level3">
-<h3 class="anchored" data-anchor-id="data-usage">Data Usage</h3>
-<p>The other presentations in which I participated were the Call Processing working group where I am the <em>‘data SME’</em> and the <a href="https://www.nena.org/page/standards#FutureThink">Future Think</a> committee’s Data Management and Presentation work. That was a fun panel discussion with a lot of great audience participation. There is a general agreement that we need to use more of our data and use it more effectively.</p>
-<p>I am heartened, as a data scientist working in public safety, to hear my colleagues in public safety acknowledging the need to use data analytics, regression modeling, predictive analytics, and forecasting to improve things for telecommunicators.</p>
-<p>There is also a movement to start considering a shared data repository for research and analytical purposes. I beieve that will be an excellent idea. If we can get several PSAPs together and build out a research database, we could put it in front of other researchers and see where it leades us.</p>
-<section id="editorial-note" class="level4">
-<h4 class="anchored" data-anchor-id="editorial-note">Editorial Note</h4>
-<p><em>I changed the link for NIEM to go to the About page to give readers a better explanaiton of what NIEM is and why it’s important. I also linked to a page describing JSON in better terms. Finally, my editor found a spelling error that was also corrected.</em></p>
-
-
-</section>
-</section>
-</section>
-</section>
-
- ]]></description>
-  <category>news</category>
-  <category>editorial</category>
-  <category>data science</category>
-  <guid>https://drddatascience.com/posts/20250128/</guid>
-  <pubDate>Sun, 02 Feb 2025 05:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>So where does the data take me?</title>
-  <dc:creator>Tony Dunsworth</dc:creator>
-  <link>https://drddatascience.com/posts/20250106/</link>
-  <description><![CDATA[ 
-
-
-
-
-<p>With the snow storm that moved from the midwest over the Appalachians and through Virginia, I received texts and a phone call from a friend and former colleague. She asked if I knew of a way to view all of the current calls for service throughout the state. No, she’s not crazy, she was investigating a request made of her. However, the commiunication started me thinking about an <em>“end-to-end”</em> data science solution that could make that a reality.</p>
-<p>Thwew are severak steps that need to be taken to create such an application. Granted, the end result would be focused</p>
-
-
-
- ]]></description>
-  <category>news</category>
-  <category>full-stack</category>
-  <category>data science</category>
-  <guid>https://drddatascience.com/posts/20250106/</guid>
-  <pubDate>Mon, 06 Jan 2025 05:00:00 GMT</pubDate>
-</item>
-</channel>
-</rss>
-ory>news</category>
-  <category>full-stack</category>
-  <category>data science</category>
-  <guid>https://drddatascience.com/posts/20250106/</guid>
-  <pubDate>Mon, 06 Jan 2025 05:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>

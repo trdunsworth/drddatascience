@@ -9,8 +9,32 @@
 <link>https://drddatascience.com/blog.html</link>
 <atom:link href="https://drddatascience.com/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Public Safety Data Science by Dr. Tony Dunsworth</description>
-<generator>quarto-1.9.38</generator>
-<lastBuildDate>Wed, 06 May 2026 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Thu, 26 Nov 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>{B4F502887207:/posts/Synthetic_Engineering/index.html}</title>
+  <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
+  <link>https://drddatascience.com/posts/Synthetic_Engineering/</link>
+  <description>{B4F502887207:/posts/Synthetic_Engineering/index.html}</description>
+  <category>Synthetic Data</category>
+  <category>9-1-1 centres</category>
+  <category>projects</category>
+  <category>python</category>
+  <guid>https://drddatascience.com/posts/Synthetic_Engineering/</guid>
+  <pubDate>Thu, 26 Nov 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>{B4F502887207:/posts/SynthCCD/index.html}</title>
+  <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
+  <link>https://drddatascience.com/posts/SynthCCD/</link>
+  <description>{B4F502887207:/posts/SynthCCD/index.html}</description>
+  <category>Synthetic Data</category>
+  <category>9-1-1 centres</category>
+  <category>projects</category>
+  <category>python</category>
+  <guid>https://drddatascience.com/posts/SynthCCD/</guid>
+  <pubDate>Mon, 17 Aug 2026 04:00:00 GMT</pubDate>
+</item>
 <item>
   <title>{B4F502887207:/posts/Goings_On_20260506/index.html}</title>
   <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
@@ -34,6 +58,18 @@
   <category>data lineage</category>
   <guid>https://drddatascience.com/posts/20260503/</guid>
   <pubDate>Sun, 03 May 2026 04:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>{B4F502887207:/posts/SynthCCD/post.html}</title>
+  <dc:creator>Tony Dunsworth, Ph.D.</dc:creator>
+  <link>https://drddatascience.com/posts/SynthCCD/post.html</link>
+  <description>{B4F502887207:/posts/SynthCCD/post.html}</description>
+  <category>data science</category>
+  <category>analyses</category>
+  <category>hosting</category>
+  <category>thoughts</category>
+  <guid>https://drddatascience.com/posts/SynthCCD/post.html</guid>
+  <pubDate>Fri, 13 Mar 2026 04:00:00 GMT</pubDate>
 </item>
 <item>
   <title>{B4F502887207:/posts/20251226/index.html}</title>
@@ -196,46 +232,6 @@
   <category>updates</category>
   <guid>https://drddatascience.com/posts/20250406/</guid>
   <pubDate>Thu, 10 Apr 2025 04:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>{B4F502887207:/posts/20250204/index.html}</title>
-  <dc:creator>Tony Dunsworth</dc:creator>
-  <link>https://drddatascience.com/posts/20250204/</link>
-  <description>{B4F502887207:/posts/20250204/index.html}</description>
-  <category>thoughts</category>
-  <category>ideas</category>
-  <guid>https://drddatascience.com/posts/20250204/</guid>
-  <pubDate>Tue, 04 Feb 2025 05:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>{B4F502887207:/posts/20250128/index.html}</title>
-  <dc:creator>Tony Dunsworth</dc:creator>
-  <link>https://drddatascience.com/posts/20250128/</link>
-  <description>{B4F502887207:/posts/20250128/index.html}</description>
-  <category>news</category>
-  <category>editorial</category>
-  <category>data science</category>
-  <guid>https://drddatascience.com/posts/20250128/</guid>
-  <pubDate>Sun, 02 Feb 2025 05:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>{B4F502887207:/posts/20250106/index.html}</title>
-  <dc:creator>Tony Dunsworth</dc:creator>
-  <link>https://drddatascience.com/posts/20250106/</link>
-  <description>{B4F502887207:/posts/20250106/index.html}</description>
-  <category>news</category>
-  <category>full-stack</category>
-  <category>data science</category>
-  <guid>https://drddatascience.com/posts/20250106/</guid>
-  <pubDate>Mon, 06 Jan 2025 05:00:00 GMT</pubDate>
-</item>
-</channel>
-</rss>
-ory>news</category>
-  <category>full-stack</category>
-  <category>data science</category>
-  <guid>https://drddatascience.com/posts/20250106/</guid>
-  <pubDate>Mon, 06 Jan 2025 05:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>

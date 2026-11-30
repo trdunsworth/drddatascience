@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,14 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b5cdc83d754cd650109f5c2e0467249f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4825978b8a5ea707222e7d0ccc730edd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,16 +98,10 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -135,19 +133,18 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/rss+xml" title="Dr. D's Data Science" href="blog.xml" data-external="1"></head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Dr.&nbsp;D’s Data Science</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -178,6 +175,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -187,9 +185,9 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(22)</span></div><div class="category" data-category="OS0xLTE=">9-1-1 <span class="quarto-category-count">(2)</span></div><div class="category" data-category="OTEx">911 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YW5hbHlzZXM=">analyses <span class="quarto-category-count">(7)</span></div><div class="category" data-category="YW5hbHl0aWNz">analytics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2VydGlmaWNhdGlvbg==">certification <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29tbXVuaXR5">community <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YQ==">data <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGF0YSUyMGludGVncml0eQ==">data integrity <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YSUyMGlzc3Vlcw==">data issues <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGF0YSUyMGxpbmVhZ2U=">data lineage <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGF0YSUyMHNjaWVuY2U=">data science <span class="quarto-category-count">(10)</span></div><div class="category" data-category="ZGVjZXB0aXZlJTIwc3RhdGlzdGljcw==">deceptive statistics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGV2ZWxvcG1lbnQ=">development <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGlzcGF0Y2g=">dispatch <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RHVuZ2VvbnMlMjAlMjYlMjBEcmFnb25z">Dungeons &amp; Dragons <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZWRpdG9yaWFs">editorial <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZXhhbXBsZXM=">examples <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZnVsbC1zdGFjaw==">full-stack <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aG9zdGluZw==">hosting <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aWRlYXM=">ideas <span class="quarto-category-count">(1)</span></div><div class="category" data-category="anVweXRlcg==">jupyter <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmV3cw==">news <span class="quarto-category-count">(7)</span></div><div class="category" data-category="bm90ZWJvb2tz">notebooks <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVwb3J0cw==">reports <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVzZWFyY2guJTIwZGF0YS1kcml2ZW4=">research. data-driven <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c29mdHdhcmU=">software <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c3R1ZHlpbmc=">studying <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3ViY2xhc3Nlcw==">Subclasses <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGhvdWdodHM=">thoughts <span class="quarto-category-count">(4)</span></div><div class="category" data-category="dXBkYXRlcw==">updates <span class="quarto-category-count">(3)</span></div><div class="category" data-category="V2l6YXJk">Wizard <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(25)</span></div><div class="category" data-category="OS0xLTE=">9-1-1 <span class="quarto-category-count">(2)</span></div><div class="category" data-category="OS0xLTElMjBjZW50cmVz">9-1-1 centres <span class="quarto-category-count">(2)</span></div><div class="category" data-category="OTEx">911 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YW5hbHlzZXM=">analyses <span class="quarto-category-count">(8)</span></div><div class="category" data-category="YW5hbHl0aWNz">analytics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2VydGlmaWNhdGlvbg==">certification <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29tbXVuaXR5">community <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YQ==">data <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGF0YSUyMGludGVncml0eQ==">data integrity <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YSUyMGlzc3Vlcw==">data issues <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGF0YSUyMGxpbmVhZ2U=">data lineage <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGF0YSUyMHNjaWVuY2U=">data science <span class="quarto-category-count">(11)</span></div><div class="category" data-category="ZGVjZXB0aXZlJTIwc3RhdGlzdGljcw==">deceptive statistics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGV2ZWxvcG1lbnQ=">development <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZGlzcGF0Y2g=">dispatch <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RHVuZ2VvbnMlMjAlMjYlMjBEcmFnb25z">Dungeons &amp; Dragons <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZWRpdG9yaWFs">editorial <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZXhhbXBsZXM=">examples <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZnVsbC1zdGFjaw==">full-stack <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aG9zdGluZw==">hosting <span class="quarto-category-count">(2)</span></div><div class="category" data-category="aWRlYXM=">ideas <span class="quarto-category-count">(1)</span></div><div class="category" data-category="anVweXRlcg==">jupyter <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmV3cw==">news <span class="quarto-category-count">(7)</span></div><div class="category" data-category="bm90ZWJvb2tz">notebooks <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHJvamVjdHM=">projects <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cmVwb3J0cw==">reports <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVzZWFyY2guJTIwZGF0YS1kcml2ZW4=">research. data-driven <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c29mdHdhcmU=">software <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c3R1ZHlpbmc=">studying <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3ViY2xhc3Nlcw==">Subclasses <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3ludGhldGljJTIwRGF0YQ==">Synthetic Data <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGhvdWdodHM=">thoughts <span class="quarto-category-count">(5)</span></div><div class="category" data-category="dXBkYXRlcw==">updates <span class="quarto-category-count">(3)</span></div><div class="category" data-category="V2l6YXJk">Wizard <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -216,10 +214,72 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQzktMS0xJTJDZGF0YSUyMGxpbmVhZ2U=" data-listing-date-sort="1778040000000" data-listing-file-modified-sort="1787051973511" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="667">
+<div class="quarto-post image-right" data-index="0" data-categories="U3ludGhldGljJTIwRGF0YSUyQzktMS0xJTIwY2VudHJlcyUyQ3Byb2plY3RzJTJDcHl0aG9u" data-listing-date-sort="1795669200000" data-listing-file-modified-sort="1795920492862" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1261">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/Goings_On_20260506/index.html" class="no-external">Random Data Science Thoughts</a>
+<a href="./posts/Synthetic_Engineering/index.html" class="no-external-icon">Development of a Synthetic Enhanced Decision Engineering System</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('U3ludGhldGljJTIwRGF0YQ=='); return false;">Synthetic Data</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('OS0xLTElMjBjZW50cmVz'); return false;">9-1-1 centres</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHJvamVjdHM='); return false;">projects</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/Synthetic_Engineering/index.html" class="no-external-icon">
+I started a while back with the development of SynthCCD, the announcement post gives the reasons behind creating it. I wanted to be able to use synthetic data for my…
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/Synthetic_Engineering/index.html" class="no-external-icon">
+<div class="listing-date">
+Nov 26, 2026
+</div>
+<div class="listing-reading-time">7 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="U3ludGhldGljJTIwRGF0YSUyQzktMS0xJTIwY2VudHJlcyUyQ3Byb2plY3RzJTJDcHl0aG9u" data-listing-date-sort="1786939200000" data-listing-file-modified-sort="1792978930511" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1324">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/SynthCCD/index.html" class="no-external-icon">First Project List</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('U3ludGhldGljJTIwRGF0YQ=='); return false;">Synthetic Data</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('OS0xLTElMjBjZW50cmVz'); return false;">9-1-1 centres</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHJvamVjdHM='); return false;">projects</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/SynthCCD/index.html" class="no-external-icon">
+I’ve been silent lately because my wife and I have been busy launching our new LLC, Dunsworth, Mann, &amp; Associates, LLC. Part of that process, aside from an interminable…
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/SynthCCD/index.html" class="no-external-icon">
+<div class="listing-date">
+Aug 17, 2026
+</div>
+<div class="listing-reading-time">7 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQzktMS0xJTJDZGF0YSUyMGxpbmVhZ2U=" data-listing-date-sort="1778040000000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="667">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/Goings_On_20260506/index.html" class="no-external-icon">Random Data Science Thoughts</a>
 </h3>
 <div class="listing-categories">
 
@@ -232,12 +292,14 @@ window.Quarto = {
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMGxpbmVhZ2U='); return false;">data lineage</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/Goings_On_20260506/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/Goings_On_20260506/index.html" class="no-external-icon">
 Over time, my curiosity and my ADD combine to lead me to some interesting rabbit holes. One of those got enhanced the other day. Over my career, I’ve written thousands of…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/Goings_On_20260506/index.html" class="no-external">
+<a href="./posts/Goings_On_20260506/index.html" class="no-external-icon">
 <div class="listing-date">
 May 6, 2026
 </div>
@@ -245,10 +307,10 @@ May 6, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQzktMS0xJTJDZGF0YSUyMGxpbmVhZ2U=" data-listing-date-sort="1777780800000" data-listing-file-modified-sort="1777894532478" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="773">
+<div class="quarto-post image-right" data-index="3" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQzktMS0xJTJDZGF0YSUyMGxpbmVhZ2U=" data-listing-date-sort="1777780800000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="773">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20260503/index.html" class="no-external">Where is the data?</a>
+<a href="./posts/20260503/index.html" class="no-external-icon">Where is the data?</a>
 </h3>
 <div class="listing-categories">
 
@@ -261,12 +323,14 @@ May 6, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMGxpbmVhZ2U='); return false;">data lineage</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20260503/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20260503/index.html" class="no-external-icon">
 Back in January of this year, I went to the National Emergency Number Association’s (NENA) Standards and Best Practices Conference in New Orleans, Louisiana. While I was…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20260503/index.html" class="no-external">
+<a href="./posts/20260503/index.html" class="no-external-icon">
 <div class="listing-date">
 May 3, 2026
 </div>
@@ -274,10 +338,10 @@ May 3, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2hvc3RpbmclMkN0aG91Z2h0cw==" data-listing-date-sort="1768453200000" data-listing-file-modified-sort="1773399611741" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="566">
+<div class="quarto-post image-right" data-index="4" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2hvc3RpbmclMkN0aG91Z2h0cw==" data-listing-date-sort="1773374400000" data-listing-file-modified-sort="1792978930511" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20251226/index.html" class="no-external">Update and Silence Explanation</a>
+<a href="./posts/SynthCCD/post.html" class="no-external-icon">Introducing SynthCCD</a>
 </h3>
 <div class="listing-categories">
 
@@ -290,12 +354,45 @@ May 3, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('dGhvdWdodHM='); return false;">thoughts</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20251226/index.html" class="no-external">
-I apologize to the people that read this. I have been working to find a new host for the site. I finally found one, uploaded everything and had to wait for it to settle out…
-</a></div>
+<div class="listing-description">
+<a href="./posts/SynthCCD/post.html" class="no-external-icon">
+
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20251226/index.html" class="no-external">
+<a href="./posts/SynthCCD/post.html" class="no-external-icon">
+<div class="listing-date">
+Mar 13, 2026
+</div>
+<div class="listing-reading-time">1 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2hvc3RpbmclMkN0aG91Z2h0cw==" data-listing-date-sort="1768453200000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="566">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/20251226/index.html" class="no-external-icon">Update and Silence Explanation</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMHNjaWVuY2U='); return false;">data science</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YW5hbHlzZXM='); return false;">analyses</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aG9zdGluZw=='); return false;">hosting</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGhvdWdodHM='); return false;">thoughts</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/20251226/index.html" class="no-external-icon">
+I apologize to the people that read this. I have been working to find a new host for the site. I finally found one, uploaded everything and had to wait for it to settle out…
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/20251226/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 15, 2026
 </div>
@@ -303,10 +400,10 @@ Jan 15, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNqdXB5dGVyJTJDcHl0aG9uJTJDbm90ZWJvb2tz" data-listing-date-sort="1766552400000" data-listing-file-modified-sort="1766597436939" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="98">
+<div class="quarto-post image-right" data-index="6" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNqdXB5dGVyJTJDcHl0aG9uJTJDbm90ZWJvb2tz" data-listing-date-sort="1766552400000" data-listing-file-modified-sort="1795226875007" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="95">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/Jupyter_Work/index.html" class="no-external">Entering Jupyter’s Orbit</a>
+<a href="./posts/Jupyter_Work/index.html" class="no-external-icon">Entering Jupyter’s Orbit</a>
 </h3>
 <div class="listing-categories">
 
@@ -319,12 +416,14 @@ Jan 15, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('bm90ZWJvb2tz'); return false;">notebooks</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/Jupyter_Work/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/Jupyter_Work/index.html" class="no-external-icon">
 During my dissertation, I had to use Python to work with some of the time series forecasting libraries that I wished to test and evaluate as low-code solutions.During the…<em></em>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/Jupyter_Work/index.html" class="no-external">
+<a href="./posts/Jupyter_Work/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 24, 2025
 </div>
@@ -332,10 +431,10 @@ Dec 24, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2RhdGElMjBpbnRlZ3JpdHklMkNkZWNlcHRpdmUlMjBzdGF0aXN0aWNz" data-listing-date-sort="1763787600000" data-listing-file-modified-sort="1763988360692" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1363">
+<div class="quarto-post image-right" data-index="7" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2RhdGElMjBpbnRlZ3JpdHklMkNkZWNlcHRpdmUlMjBzdGF0aXN0aWNz" data-listing-date-sort="1763787600000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1363">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/DeceptiveGraphics/index.html" class="no-external">Deception in Graphics and Statistics</a>
+<a href="./posts/DeceptiveGraphics/index.html" class="no-external-icon">Deception in Graphics and Statistics</a>
 </h3>
 <div class="listing-categories">
 
@@ -348,12 +447,14 @@ Dec 24, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('ZGVjZXB0aXZlJTIwc3RhdGlzdGljcw=='); return false;">deceptive statistics</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/DeceptiveGraphics/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/DeceptiveGraphics/index.html" class="no-external-icon">
 My wife and I were at our sister’s place and while we were there, I found a graphic on Facebook that bothered me greatly. I make it a point to ensure that all of my work can…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/DeceptiveGraphics/index.html" class="no-external">
+<a href="./posts/DeceptiveGraphics/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 22, 2025
 </div>
@@ -361,10 +462,10 @@ Nov 22, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2RhdGElMjBpc3N1ZXM=" data-listing-date-sort="1761537600000" data-listing-file-modified-sort="1763988360676" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1356">
+<div class="quarto-post image-right" data-index="8" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2RhdGElMjBpc3N1ZXM=" data-listing-date-sort="1761537600000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1356">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250917/index.html" class="no-external">Stochasticity in Time-Series, Dissertation part 1</a>
+<a href="./posts/20250917/index.html" class="no-external-icon">Stochasticity in Time-Series, Dissertation part 1</a>
 </h3>
 <div class="listing-categories">
 
@@ -375,12 +476,14 @@ Nov 22, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMGlzc3Vlcw=='); return false;">data issues</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250917/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250917/index.html" class="no-external-icon">
 It’s been nearly a year since I defended my dissertation. In that time, I’ve found that people are intrested in knowing what it’s about until I try to explain it, then they…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250917/index.html" class="no-external">
+<a href="./posts/20250917/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 27, 2025
 </div>
@@ -388,10 +491,10 @@ Oct 27, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="RHVuZ2VvbnMlMjAlMjYlMjBEcmFnb25zJTJDV2l6YXJkJTJDU3ViY2xhc3Nlcw==" data-listing-date-sort="1761451200000" data-listing-file-modified-sort="1763988360692" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="394">
+<div class="quarto-post image-right" data-index="9" data-categories="RHVuZ2VvbnMlMjAlMjYlMjBEcmFnb25zJTJDV2l6YXJkJTJDU3ViY2xhc3Nlcw==" data-listing-date-sort="1761451200000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="394">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/Chronomancer/index.html" class="no-external">Chronomancer Prestige Class 5e</a>
+<a href="./posts/Chronomancer/index.html" class="no-external-icon">Chronomancer Prestige Class 5e</a>
 </h3>
 <div class="listing-categories">
 
@@ -402,12 +505,14 @@ Oct 27, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('U3ViY2xhc3Nlcw=='); return false;">Subclasses</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/Chronomancer/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/Chronomancer/index.html" class="no-external-icon">
 First off, yes, this is a much different post than some of the ones that I have previously written. Regular readers will note that I typically write about data and 9-1-1…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/Chronomancer/index.html" class="no-external">
+<a href="./posts/Chronomancer/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 26, 2025
 </div>
@@ -415,10 +520,10 @@ Oct 26, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2RhdGElMjBpc3N1ZXM=" data-listing-date-sort="1757304000000" data-listing-file-modified-sort="1757936120862" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1486">
+<div class="quarto-post image-right" data-index="10" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNhbmFseXNlcyUyQ2RhdGElMjBpc3N1ZXM=" data-listing-date-sort="1757304000000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1486">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250831/index.html" class="no-external">Cleaning in the Query</a>
+<a href="./posts/20250831/index.html" class="no-external-icon">Cleaning in the Query</a>
 </h3>
 <div class="listing-categories">
 
@@ -429,12 +534,14 @@ Oct 26, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMGlzc3Vlcw=='); return false;">data issues</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250831/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250831/index.html" class="no-external-icon">
 When I started actively working in data science, like everyone else, I heard the old maxim that a data scientist spends about 80% of their time cleaning data. Well, I can…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250831/index.html" class="no-external">
+<a href="./posts/20250831/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 8, 2025
 </div>
@@ -442,10 +549,10 @@ Sep 8, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNjZXJ0aWZpY2F0aW9uJTJDc3R1ZHlpbmc=" data-listing-date-sort="1756526400000" data-listing-file-modified-sort="1757421616952" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="950">
+<div class="quarto-post image-right" data-index="11" data-categories="ZGF0YSUyMHNjaWVuY2UlMkNjZXJ0aWZpY2F0aW9uJTJDc3R1ZHlpbmc=" data-listing-date-sort="1756526400000" data-listing-file-modified-sort="1792978930510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="950">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250826/index.html" class="no-external">Getting Certified</a>
+<a href="./posts/20250826/index.html" class="no-external-icon">Getting Certified</a>
 </h3>
 <div class="listing-categories">
 
@@ -456,12 +563,14 @@ Sep 8, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('c3R1ZHlpbmc='); return false;">studying</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250826/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250826/index.html" class="no-external-icon">
 As my readers know, from following this blog, I work with CompTIA on developing certification exams for Database Administrators and Data Analysts. One of the criteria for…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250826/index.html" class="no-external">
+<a href="./posts/20250826/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 30, 2025
 </div>
@@ -469,10 +578,10 @@ Aug 30, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="ZGF0YSUyQ2NvbW11bml0eSUyQ2Rpc3BhdGNo" data-listing-date-sort="1756094400000" data-listing-file-modified-sort="1756140058329" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-right" data-index="12" data-categories="ZGF0YSUyQ2NvbW11bml0eSUyQ2Rpc3BhdGNo" data-listing-date-sort="1756094400000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250825/index.html" class="no-external">Taking care of the community</a>
+<a href="./posts/20250825/index.html" class="no-external-icon">Taking care of the community</a>
 </h3>
 <div class="listing-categories">
 
@@ -483,12 +592,14 @@ Aug 30, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('ZGlzcGF0Y2g='); return false;">dispatch</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250825/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250825/index.html" class="no-external-icon">
 
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250825/index.html" class="no-external">
+<a href="./posts/20250825/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 25, 2025
 </div>
@@ -496,10 +607,10 @@ Aug 25, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="cmVzZWFyY2guJTIwZGF0YS1kcml2ZW4lMkNkYXRh" data-listing-date-sort="1755576000000" data-listing-file-modified-sort="1756140058326" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="912">
+<div class="quarto-post image-right" data-index="13" data-categories="cmVzZWFyY2guJTIwZGF0YS1kcml2ZW4lMkNkYXRh" data-listing-date-sort="1755576000000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="912">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250824/index.html" class="no-external">Building a data-centric future</a>
+<a href="./posts/20250824/index.html" class="no-external-icon">Building a data-centric future</a>
 </h3>
 <div class="listing-categories">
 
@@ -508,12 +619,14 @@ Aug 25, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YQ=='); return false;">data</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250824/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250824/index.html" class="no-external-icon">
 As most of you know, I have a few outside activities where I can use my skills to better things around me. For example, I contribute to first-look book reviews for Manning…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250824/index.html" class="no-external">
+<a href="./posts/20250824/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 19, 2025
 </div>
@@ -521,10 +634,10 @@ Aug 19, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="ZGV2ZWxvcG1lbnQlMkNzb2Z0d2FyZQ==" data-listing-date-sort="1755403200000" data-listing-file-modified-sort="1756140058322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2403">
+<div class="quarto-post image-right" data-index="14" data-categories="ZGV2ZWxvcG1lbnQlMkNzb2Z0d2FyZQ==" data-listing-date-sort="1755403200000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2403">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250812/index.html" class="no-external">Remembering My Target Audience</a>
+<a href="./posts/20250812/index.html" class="no-external-icon">Remembering My Target Audience</a>
 </h3>
 <div class="listing-categories">
 
@@ -533,12 +646,14 @@ Aug 19, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('c29mdHdhcmU='); return false;">software</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250812/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250812/index.html" class="no-external-icon">
 I like soliciting feedback for this blog so I can refine my work and ensure that I’m reaching my target audience effectively. I received some valuable feedback recently that…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250812/index.html" class="no-external">
+<a href="./posts/20250812/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 17, 2025
 </div>
@@ -546,10 +661,10 @@ Aug 17, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="ZGV2ZWxvcG1lbnQlMkNzb2Z0d2FyZQ==" data-listing-date-sort="1754798400000" data-listing-file-modified-sort="1754997680162" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="790">
+<div class="quarto-post image-right" data-index="15" data-categories="ZGV2ZWxvcG1lbnQlMkNzb2Z0d2FyZQ==" data-listing-date-sort="1754798400000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="790">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250807/index.html" class="no-external">Building a new reporting system</a>
+<a href="./posts/20250807/index.html" class="no-external-icon">Building a new reporting system</a>
 </h3>
 <div class="listing-categories">
 
@@ -558,12 +673,14 @@ Aug 17, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('c29mdHdhcmU='); return false;">software</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250807/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250807/index.html" class="no-external-icon">
 I have a lot of projects in the works, probably too many to be honest. However, at the day job, the one that has been bouncing around the longest and is now the centre of my…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250807/index.html" class="no-external">
+<a href="./posts/20250807/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 10, 2025
 </div>
@@ -571,10 +688,10 @@ Aug 10, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="dXBkYXRlcyUyQ25ld3M=" data-listing-date-sort="1754280000000" data-listing-file-modified-sort="1754392691243" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="534">
+<div class="quarto-post image-right" data-index="16" data-categories="dXBkYXRlcyUyQ25ld3M=" data-listing-date-sort="1754280000000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="534">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250801/index.html" class="no-external">You never know what is interesting</a>
+<a href="./posts/20250801/index.html" class="no-external-icon">You never know what is interesting</a>
 </h3>
 <div class="listing-categories">
 
@@ -583,12 +700,14 @@ Aug 10, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('bmV3cw=='); return false;">news</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250801/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250801/index.html" class="no-external-icon">
 About a month or so back, I had an opportunity to speak with several people from a company that makes software for public safety entities. I had connected with one of their…<strong></strong>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250801/index.html" class="no-external">
+<a href="./posts/20250801/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 4, 2025
 </div>
@@ -596,10 +715,10 @@ Aug 4, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="dXBkYXRlcyUyQ25ld3M=" data-listing-date-sort="1753070400000" data-listing-file-modified-sort="1754392691243" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="330">
+<div class="quarto-post image-right" data-index="17" data-categories="dXBkYXRlcyUyQ25ld3M=" data-listing-date-sort="1753070400000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="330">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250704/index.html" class="no-external">NENA 25 National Convention - Long Beach</a>
+<a href="./posts/20250704/index.html" class="no-external-icon">NENA 25 National Convention - Long Beach</a>
 </h3>
 <div class="listing-categories">
 
@@ -608,12 +727,14 @@ Aug 4, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('bmV3cw=='); return false;">news</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250704/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250704/index.html" class="no-external-icon">
 Once again, I haven’t written in a long time. I know <em>Bad Dr.&nbsp;D</em>! I have not been as diligent as a blogger as I would like to be. So now that my mea culpa is out of the way…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250704/index.html" class="no-external">
+<a href="./posts/20250704/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 21, 2025
 </div>
@@ -621,10 +742,10 @@ Jul 21, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="ZXhhbXBsZXMlMkNhbmFseXNlcw==" data-listing-date-sort="1744430400000" data-listing-file-modified-sort="1763988360676" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3337">
+<div class="quarto-post image-right" data-index="18" data-categories="ZXhhbXBsZXMlMkNhbmFseXNlcw==" data-listing-date-sort="1744430400000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3340">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250415/index.html" class="no-external">How to Start - Asking the First Question</a>
+<a href="./posts/20250415/index.html" class="no-external-icon">How to Start - Asking the First Question</a>
 </h3>
 <div class="listing-categories">
 
@@ -633,12 +754,14 @@ Jul 21, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('YW5hbHlzZXM='); return false;">analyses</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250415/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250415/index.html" class="no-external-icon">
 I recently wrote about a presentation that I gave at Randolph Macon College concerning using data analyses in 9-1-1 centres. During the Q&amp;A section, someone asked me how I…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250415/index.html" class="no-external">
+<a href="./posts/20250415/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 12, 2025
 </div>
@@ -646,10 +769,10 @@ Apr 12, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="bmV3cyUyQ3Rob3VnaHRzJTJDdXBkYXRlcw==" data-listing-date-sort="1744257600000" data-listing-file-modified-sort="1744631053190" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="607">
+<div class="quarto-post image-right" data-index="19" data-categories="bmV3cyUyQ3Rob3VnaHRzJTJDdXBkYXRlcw==" data-listing-date-sort="1744257600000" data-listing-file-modified-sort="1792978930509" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="607">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250406/index.html" class="no-external">Updated Directions</a>
+<a href="./posts/20250406/index.html" class="no-external-icon">Updated Directions</a>
 </h3>
 <div class="listing-categories">
 
@@ -660,12 +783,14 @@ Apr 12, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('dXBkYXRlcw=='); return false;">updates</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250406/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250406/index.html" class="no-external-icon">
 It has certainly been way too long since I’ve written a blog post. I know that I promised myself and my readers, if I have any left, that I would do better with this, but…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250406/index.html" class="no-external">
+<a href="./posts/20250406/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 10, 2025
 </div>
@@ -673,10 +798,10 @@ Apr 10, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="dGhvdWdodHMlMkNpZGVhcw==" data-listing-date-sort="1738645200000" data-listing-file-modified-sort="1744631053190" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<div class="quarto-post image-right" data-index="20" data-categories="dGhvdWdodHMlMkNpZGVhcw==" data-listing-date-sort="1738645200000" data-listing-file-modified-sort="1792978930508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250204/index.html" class="no-external">Directions for Future Posts</a>
+<a href="./posts/20250204/index.html" class="no-external-icon">Directions for Future Posts</a>
 </h3>
 <div class="listing-categories">
 
@@ -685,12 +810,14 @@ Apr 10, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('aWRlYXM='); return false;">ideas</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250204/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250204/index.html" class="no-external-icon">
 I’ve been considering the
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250204/index.html" class="no-external">
+<a href="./posts/20250204/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 4, 2025
 </div>
@@ -698,10 +825,10 @@ Feb 4, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="bmV3cyUyQ2VkaXRvcmlhbCUyQ2RhdGElMjBzY2llbmNl" data-listing-date-sort="1738472400000" data-listing-file-modified-sort="1744631053175" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="695">
+<div class="quarto-post image-right" data-index="21" data-categories="bmV3cyUyQ2VkaXRvcmlhbCUyQ2RhdGElMjBzY2llbmNl" data-listing-date-sort="1738472400000" data-listing-file-modified-sort="1792978930508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="695">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250128/index.html" class="no-external">So where does the data take me?</a>
+<a href="./posts/20250128/index.html" class="no-external-icon">So where does the data take me?</a>
 </h3>
 <div class="listing-categories">
 
@@ -712,12 +839,14 @@ Feb 4, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMHNjaWVuY2U='); return false;">data science</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250128/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250128/index.html" class="no-external-icon">
 I just finished a week at NENA’s Standard and Best Practices. I had a wonderful time with my presentations on developing staffing models, data management, and using data…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250128/index.html" class="no-external">
+<a href="./posts/20250128/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 2, 2025
 </div>
@@ -725,10 +854,10 @@ Feb 2, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="bmV3cyUyQ2Z1bGwtc3RhY2slMkNkYXRhJTIwc2NpZW5jZQ==" data-listing-date-sort="1736139600000" data-listing-file-modified-sort="1744631053175" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="100">
+<div class="quarto-post image-right" data-index="22" data-categories="bmV3cyUyQ2Z1bGwtc3RhY2slMkNkYXRhJTIwc2NpZW5jZQ==" data-listing-date-sort="1736139600000" data-listing-file-modified-sort="1792978930508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="100">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250106/index.html" class="no-external">So where does the data take me?</a>
+<a href="./posts/20250106/index.html" class="no-external-icon">So where does the data take me?</a>
 </h3>
 <div class="listing-categories">
 
@@ -739,12 +868,14 @@ Feb 2, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMHNjaWVuY2U='); return false;">data science</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250106/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250106/index.html" class="no-external-icon">
 With the snow storm that moved from the midwest over the Appalachians and through Virginia, I received texts and a phone call from a friend and former colleague. She asked…<em></em>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250106/index.html" class="no-external">
+<a href="./posts/20250106/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 6, 2025
 </div>
@@ -752,10 +883,10 @@ Jan 6, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-categories="bmV3cyUyQ2FuYWx5dGljcyUyQzkxMQ==" data-listing-date-sort="1736053200000" data-listing-file-modified-sort="1744631053175" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="169">
+<div class="quarto-post image-right" data-index="23" data-categories="bmV3cyUyQ2FuYWx5dGljcyUyQzkxMQ==" data-listing-date-sort="1736053200000" data-listing-file-modified-sort="1792978930508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="169">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20250105/index.html" class="no-external">So where does the data take me?</a>
+<a href="./posts/20250105/index.html" class="no-external-icon">So where does the data take me?</a>
 </h3>
 <div class="listing-categories">
 
@@ -766,12 +897,14 @@ Jan 6, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('OTEx'); return false;">911</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20250105/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20250105/index.html" class="no-external-icon">
 So, over the <em>dead</em> week between Christmas and New Year’s Day, I started working on a new reporting template. The goal is to create a new archive of weekly and monthly reports…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20250105/index.html" class="no-external">
+<a href="./posts/20250105/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 5, 2025
 </div>
@@ -779,10 +912,10 @@ Jan 5, 2025
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-categories="bmV3cyUyQ3Rob3VnaHRzJTJDcmVwb3J0cw==" data-listing-date-sort="1734843600000" data-listing-file-modified-sort="1744631053175" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="401">
+<div class="quarto-post image-right" data-index="24" data-categories="bmV3cyUyQ3Rob3VnaHRzJTJDcmVwb3J0cw==" data-listing-date-sort="1734843600000" data-listing-file-modified-sort="1792978930508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="401">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/20241223/index.html" class="no-external">Thanks and Thoughts</a>
+<a href="./posts/20241223/index.html" class="no-external-icon">Thanks and Thoughts</a>
 </h3>
 <div class="listing-categories">
 
@@ -793,12 +926,14 @@ Jan 5, 2025
 <div class="listing-category" onclick="window.quartoListingCategory('cmVwb3J0cw=='); return false;">reports</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/20241223/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/20241223/index.html" class="no-external-icon">
 Well, the site is now live, thanks to Ionos’ technical support. I have to compliment the person who followed up with me today. He helped me get everything taken care of and…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/20241223/index.html" class="no-external">
+<a href="./posts/20241223/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 22, 2024
 </div>
@@ -887,7 +1022,8 @@ Dec 22, 2024
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -896,8 +1032,69 @@ Dec 22, 2024
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -911,6 +1108,7 @@ Dec 22, 2024
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1073,44 +1271,54 @@ Dec 22, 2024
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1208,6 +1416,9 @@ Dec 22, 2024
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
