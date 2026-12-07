@@ -1,0 +1,16 @@
+---
+title: "Research Projects in Comtemplation?"
+author: "Tony Dunsworth, Ph.D."
+date: "2026-12.15"
+categories: [data science, analyses, hosting, research, time series, forecasting]
+execute:
+  eval: false
+format: 
+    html:
+        toc: true
+        toc-depth: 2
+---
+
+# Current Research Projects
+
+Every so often, I have friends and colleagues asking me about what's on my research plate. I usually have a tonne of ideas flowing through my head at any moment. Even though I've been working on several projects focusing on synthetic data, I still have a few other projects that are still in my head and, hopefully, at some point, I will start getting them moving into real proects. So, if you're interested, my dear readers, here are three that I've been drawing up. 
