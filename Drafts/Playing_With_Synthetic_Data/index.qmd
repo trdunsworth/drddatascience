@@ -1,0 +1,19 @@
+---
+title: "Playing with Synthetic Data"
+author: "Tony Dunsworth, Ph.D."
+date: "2026-12-31"
+categories: [data science, synthetic data, synthetic engineering]
+execute:
+  eval: false
+format:
+    html:
+        toc: true
+        toc-depth: 2
+---
+
+# Playing With Synthetic Data
+
+As readers know, I like to play with Synthetic Data for different projects, Along the way, I've learned a lot about the [faker](https://faker.readthedocs.io/en/stable/) library for Python. It's been very helpful for me for projects like [SynthCCD](https://github.com/trdunsworth/SynthCCD) and [SynthGIS](https://github.com/trdunsworth/SynthGIS_test), It's also created an interest in synthetic data in general, and how it can be used to create synthetic datasets for research and development purposes.
+
+## Creating the Playground
+
