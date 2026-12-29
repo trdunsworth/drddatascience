@@ -1,0 +1,30 @@
+---
+title: "Thoughts on 2026"
+author: "Tony Dunsworth, Ph.D."
+date: "2027-01-01"
+categories: [data science, 9-1-1, DMA, Reflections, 2026]
+execute:
+  eval: false
+---
+
+# Another Year Gone
+
+So, we're about to turn the page on 2026. There were a lot of successes and there were some challenges, personally and professionally for me. I'm going to write a lot more about this in my personal journal, but I wanted to share some of those observations with my wider audience, if I really have one. I will also cover some of the things I want to make goals for 2027, again both personally and professionally. It feels a little odd writing this here because I usually write these things in my personal journal, and I used to always write them around my birthday. I called it, then, my *State of the Person* address. I didn't do that this year, not because I was too busy, or didn't want to, but because I had second thoughts about it. It was something that came from discussions with my grandfather, decades ago, but I really didn't stay with the intent, as we discussed it. Instead, it might have been better suited to Festivus. It became a litany of self-critical and self-flagellating comments. That was not addressing problems and was discounting many positives. That has contributed to many of the challenges I've faced over the last few years. So, I'm moving it to a reflection on the year, where I have to include positives along with the challenges, set up goals for next year, and then put them into action. I believe that will be healthier.
+
+The main reason I am sharing some of this publicly is to hold myself accountable for maintaining the balance between successes and challenges. It's also good for me to put the goals and rationales out there for my readers to see. I know that a few people read my words and, for those who do, I not only appreciate you reading, but I also think that you can help me stay focused on honestly looking at where I've been, where I am, and where I'm going. So, shall we walk through 2026 together?
+
+::: {.callout-note}
+Please note that this will **NOT** be in chronological order. I don't think that clocks and calendars are as important as the lessons learned and the successes achieved. I will try to keep it in a logical order, but it will be more of a thematic order than a chronological order.
+:::
+
+## Successes in 2026
+
+I think the first big suucess for me this year has been getting [Obsidian](https://obsidian.md/) set up and running. I have known for some time that I needed a better way to organize everything. I had a lot of trouble with different note-taking systems. This one isn't perfect either, but it is has been a good starting point. I attached my coding harness to it, so I could accelerate my ideas and education. This has helped me make a lot of progress in both personal and professional development.
+
+With some of that progress, I've been diving into synthetic data engineering, including building two Python applications, [SynthCCD](https://github.com/trdunsworth/synthccd) and [SynthGIS](https://github.com/trdunsworth/SynthGIS_test) wich focus on synthetic data to be used in various 9-1-1 applications. I believe that there are several uses, beyond data generations for research purposes. I have a few more thoughts on the horizon for 2027. One project that I work on inside NENA is the Emergency Information Data Object or EIDO. This is a data standard that is being developed to help with the exchange of information between 9-1-1 centers and other emergency response agencies. I think that I could create a synthetic data generator for EIDO that would help with testing and development of the standard.
+
+Another success for us this year was starting our new LLC, [Dunsworth, Mann, and Associates](https://dunsworth-mann.com). We're still working out the details for our first client, but we're hopeful that this will turn into a great starting point for us. I'm reworking a project that I started a while back, but didn't go anywhere in the day job. It should give me an a-la-carte analytics platform so customers can pick what they feel they need in their reports. The template can be built with synthetic data, so the customer sees something just familiar enough, but not real. Another upside with the template is that I can use [duckdb](https://duckdb.org/) and [dbt](https://www.getdbt.com/) to access the customer's data, clean it up, and move it into our analytic framework. This allows us to deploy finished reports quickly.
+
+I saw a lot of other successes in [Toastmasters](https://toastmasters.org) this year. I finished my Presentation Mastery pathway and I've started my second pathway. During the year, I was approached to be an Area Director and the district's statistician for the Toastmasters' Leadership Institute. It's been a big challenge, but I think I've done well so far.
+
+I have been more active with book reviews, mostly with [Manning Press](https://www.manning.com). I have had a lot of fun reading several books and doing technical and non-technical reviews. I think that's been a positive for me. I think the confidence that comes from this has
